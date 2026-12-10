@@ -1,4 +1,5 @@
 class CommentsController < ApplicationController
+    before_action :authenticate_user!
   before_action :set_post
 
   def create
@@ -12,6 +13,7 @@ class CommentsController < ApplicationController
 
   def destroy
     @comment = @post.comments.find(params[:id])
+  raise ActiveRecord::RecordNotFound unless @post.user == current_user
     @comment.destroy
     redirect_to @post, notice: "Комментарий удалён"
   end
