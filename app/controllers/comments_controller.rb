@@ -1,14 +1,24 @@
 Class CommentsController < ApplicationController
 before_action :set_post
 def create
-end
+    @comment =@post.comments.build(comment_params)
+    if @comment.save
+        redirect_to @post,notice:"Комментарий добавлен"
+    else
+        redirect_to @post,alert:"Комментарий не может быть пустым"
+        end
+    end
 def destroy
-end
-private 
+    @comment = @post.comments.find(params[:id])
+    @comment.destroy
+    redirect_to @post,notice: "Комментарий удалён"
+    end
+    
+    private 
 def set_post
     @post = Post.find(params[:post_id])
-end
+    end
 def comment_params
-    params.require(:comment).permit([:body])
-end
+    params.require(:comment).permit(:body)
+    end
 end
