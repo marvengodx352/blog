@@ -4,28 +4,46 @@
 
 <hr>
 
-<%= link_to "✏️ Редактировать", edit_post_path(@post) %> |
-<%= link_to "🗑️ Удалить", @post, data: { turbo_method: :delete, turbo_confirm: "Точно удалить?" } %> |
+<%# Кнопки редактирования/удаления — ТОЛЬКО автор поста %>
+<% if user_signed_in? && @post.user == current_user %>
+  <%= link_to "✏️ Редактировать", edit_post_path(@post) %> |
+  <%= button_to "🗑️ Удалить", @post, method: :delete, data: { turbo_confirm: "Точно удалить?" } %> |
+<% end %>
 <%= link_to "← Назад к постам", posts_path %>
-<h2>Комментарии <%=@post.comments.count %> </h2>
+
+<hr>
+
+<h2>Комментарии (<%= @post.comments.count %>)</h2>
+
 <% if @post.comments.any? %>
   <% @post.comments.each do |comment| %>
-    <div>
-      <%= comment.body %>
-      <%= button_to "Удалить", method: :delete, data: { turbo_confirm: "Удалить?" } %>
+    <div style="border: 1px solid #ddd; padding: 8px; margin-bottom: 8px;">
+      <p><%= comment.body %></p>
+      <small><%= comment.created_at.strftime("%d.%m.%Y %H:%M") %></small>
+
+      <%# Удалять комментарий может автор поста (пока у Comment нет user) %>
+      <% if user_signed_in? && @post.user == current_user %>
+        <%= button_to "Удалить", post_comment_path(@post, comment), method: :delete, data: { turbo_confirm: "Удалить?" } %>
+      <% end %>
     </div>
   <% end %>
 <% else %>
   <p>Комментариев пока нет</p>
 <% end %>
 
-<h3>Добавить комментарий</h3>
+<hr>
 
-<%= form_with model: [@post, Comment.new] do |f| %>
-  <div>
-    <%= f.text_area :body, rows: 3, placeholder: "Ваш комментарий..." %>
-  </div>
-  <div>
-    <%= f.submit "Отправить" %>
-  </div>
+<%# Форма комментария — ОДИН раз, для любого залогиненного %>
+<% if user_signed_in? %>
+  <h3>Добавить комментарий</h3>
+  <%= form_with model: [@post, Comment.new] do |f| %>
+    <div>
+      <%= f.text_area :body, rows: 3, placeholder: "Ваш комментарий..." %>
+    </div>
+    <div>
+      <%= f.submit "Отправить" %>
+    </div>
+  <% end %>
+<% else %>
+  <p><%= link_to "Войдите", new_user_session_path %>, чтобы оставить комментарий</p>
 <% end %>
