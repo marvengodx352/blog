@@ -1,0 +1,26 @@
+<%= form_with model: post do |f| %>
+  <% if post.errors.any? %>
+    <div style="color: red;">
+      <h3><%= pluralize(post.errors.count, "ошибка") %>:</h3>
+      <ul>
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "Заголовок" %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :body, "Текст" %>
+    <%= f.text_area :body, rows: 5 %>
+  </div>
+
+  <div>
+    <%= f.submit "Сохранить" %>
+  </div>
+<% end %>

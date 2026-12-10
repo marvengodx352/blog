@@ -1,0 +1,31 @@
+<h1><%= @post.title %></h1>
+<p><%= @post.body %></p>
+<small>Создан: <%= @post.created_at.strftime("%d.%m.%Y %H:%M") %></small>
+
+<hr>
+
+<%= link_to "✏️ Редактировать", edit_post_path(@post) %> |
+<%= link_to "🗑️ Удалить", @post, data: { turbo_method: :delete, turbo_confirm: "Точно удалить?" } %> |
+<%= link_to "← Назад к постам", posts_path %>
+<h2>Комментарии <%=@post.comments.count %> </h2>
+<% if @post.comments.any? %>
+  <% @post.comments.each do |comment| %>
+    <div>
+      <%= comment.body %>
+      <%= button_to "Удалить", method: :delete, data: { turbo_confirm: "Удалить?" } %>
+    </div>
+  <% end %>
+<% else %>
+  <p>Комментариев пока нет</p>
+<% end %>
+
+<h3>Добавить комментарий</h3>
+
+<%= form_with model: [@post, Comment.new] do |f| %>
+  <div>
+    <%= f.text_area :body, rows: 3, placeholder: "Ваш комментарий..." %>
+  </div>
+  <div>
+    <%= f.submit "Отправить" %>
+  </div>
+<% end %>

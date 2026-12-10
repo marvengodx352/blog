@@ -1,0 +1,13 @@
+<h1>Все посты</h1>
+<p><%= link_to "➕ Новый пост", new_post_path %></p>
+<% if @posts.empty? %>
+  <p>Постов пока нет.</p>
+<% else %>
+  <% @posts.each do |post| %>
+    <article>
+      <h2><%= link_to post.title, post_path(post) %></h2>
+      <p><%= truncate(post.body, length: 100) %></p>
+      <small><%= post.created_at.strftime("%d.%m.%Y %H:%M") %></small>
+    </article>
+  <% end %>
+<% end %>
