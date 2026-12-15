@@ -66,3 +66,6 @@ group :test do
 end
 
 gem "kaminari", "~> 1.3"
+
+gem "tailwindcss-rails", "~> 4.7"
+
