@@ -43,7 +43,7 @@ end
 
   private 
   def set_post
-    @post = Post.find(params[:id])
+    @post = Post.includes(comments: :user).find(params[:id])
   end
   def set_own_post
     @post = current_user.posts.find(params[:id])
