@@ -1,4 +1,14 @@
 <h1>Все посты</h1>
+<%= form_with url: posts_path,method: :get do |f|%>
+  <%= f.text_field :q, value: params[:q],placeholder: "Поиск по заголовку"%>
+  <%= f.submit "Найти"%>
+  <% end %>
+  <% if params[:q].present? %>
+  <p>
+  Результаты по запросу <<<%= params[:q]%>>> (<%= @posts.total_count%>)
+  <%= link_to "Сбросить",posts_path%>
+  </p>
+  <% end %>
 <% if user_signed_in? %>
 <p><%= link_to "➕ Новый пост", new_post_path %></p>
 <% else %>
@@ -15,3 +25,4 @@
     </article>
   <% end %>
 <% end %>
+<%= paginate @posts %>

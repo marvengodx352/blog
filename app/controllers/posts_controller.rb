@@ -5,8 +5,10 @@ class PostsController < ApplicationController
   
 
   def index
-    @posts = Post.all.order(created_at: :desc)
-  end
+  @posts = Post.includes(:user, :comments).order(created_at: :desc)
+  @posts = @posts.where("title ILIKE ?", "%#{params[:q]}%") if params[:q].present?
+  @posts = @posts.page(params[:page]).per(10)
+end
 
   def create
     @post = current_user.posts.build(post_params)
