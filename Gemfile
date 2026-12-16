@@ -69,3 +69,5 @@ gem "kaminari", "~> 1.3"
 
 gem "tailwindcss-rails", "~> 4.7"
 
+
+gem "devise-i18n", "~> 1.16"
